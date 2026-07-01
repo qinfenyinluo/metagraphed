@@ -52,6 +52,7 @@ import {
   handleHealthTrends,
   withEdgeCache,
   withNeuronsEdgeCache,
+  readGlobalValidatorsCacheStamp,
 } from "./request-handlers/analytics.mjs";
 import {
   loadStagedNeurons,
@@ -1155,7 +1156,15 @@ export async function handleRequest(request, env = {}, ctx = {}) {
   // Global validator/operator leaderboard from the current neurons snapshot. Exact path,
   // dispatched before subnet routing so the top-level collection stays unambiguous.
   if (url.pathname === "/api/v1/validators") {
-    return handleGlobalValidators(request, env, url);
+    return withEdgeCache(
+      request,
+      ctx,
+      env,
+      "global-validators",
+      () => handleGlobalValidators(request, env, url),
+      null,
+      readGlobalValidatorsCacheStamp,
+    );
   }
 
   // Cross-subnet movers leaderboard (exact path, dispatched before subnet-slug

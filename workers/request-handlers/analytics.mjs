@@ -313,6 +313,20 @@ export async function readSubnetNeuronsCacheStamp(env, netuid) {
     : null;
 }
 
+export async function readGlobalValidatorsCacheStamp(env) {
+  const rows = await d1All(
+    env,
+    "SELECT MAX(captured_at) AS captured_at FROM neurons " +
+      "WHERE validator_permit = 1 AND hotkey IS NOT NULL",
+    [],
+  );
+  if (hasD1FallbackRows(rows)) return null;
+  const capturedAt = rows[0]?.captured_at;
+  return Number.isInteger(capturedAt) && capturedAt > 0
+    ? String(capturedAt)
+    : null;
+}
+
 export function withNeuronsEdgeCache(
   request,
   ctx,
