@@ -19,6 +19,72 @@ A few things this project versions differently:
 - **Registry data enrichments** (new/updated subnets, providers, surfaces) are
   not listed here — they show up in the live `/api/v1/changelog` feed.
 
+## [0.33.0](https://github.com/JSONbored/metagraphed/compare/platform-v0.32.0...platform-v0.33.0) (2026-07-01)
+
+
+### Features
+
+* **api:** add chain events composite cursor ([#2430](https://github.com/JSONbored/metagraphed/issues/2430)) ([299de6b](https://github.com/JSONbored/metagraphed/commit/299de6b67069a9cfc237212e30bf2cec5dfbf133))
+* **api:** add cross-subnet movers momentum leaderboard ([#2464](https://github.com/JSONbored/metagraphed/issues/2464)) ([fe71007](https://github.com/JSONbored/metagraphed/commit/fe71007f85e9c519453660b9d44294427e8c17c6))
+* **api:** add exact chain fee medians ([#2462](https://github.com/JSONbored/metagraphed/issues/2462)) ([b8c802c](https://github.com/JSONbored/metagraphed/commit/b8c802cdfdd5788e1007aa708bf7a04894220517))
+* **api:** add global validator leaderboard ([#2493](https://github.com/JSONbored/metagraphed/issues/2493)) ([9e04e17](https://github.com/JSONbored/metagraphed/commit/9e04e175996f13c96d47f7efed67427fa524553e))
+* **api:** add per-account stake-flow scorecard ([#2490](https://github.com/JSONbored/metagraphed/issues/2490)) ([d29c7d7](https://github.com/JSONbored/metagraphed/commit/d29c7d75082eab648b88fcdb6cab7a3a10a4dd5a))
+* **api:** add sortable chain signers leaderboard ([#2456](https://github.com/JSONbored/metagraphed/issues/2456)) ([e2d8d8b](https://github.com/JSONbored/metagraphed/commit/e2d8d8b1e2286ff29dcdda7c04c87611a4fa4ac4))
+* **api:** add subnet stake-flow endpoint summing staked vs unstaked tao ([#2432](https://github.com/JSONbored/metagraphed/issues/2432)) ([df8fdb5](https://github.com/JSONbored/metagraphed/commit/df8fdb56ceb4ab98fcd0f7e5d08e2de559f5f46d))
+* **feeds:** add ?until= ISO-8601 upper bound for feed item filtering ([#2421](https://github.com/JSONbored/metagraphed/issues/2421)) ([1268a24](https://github.com/JSONbored/metagraphed/commit/1268a24a51d288f705e902d154659a7beb83b2ff))
+* **mcp:** add cursor and block range filters to get_account_extrinsics ([#2438](https://github.com/JSONbored/metagraphed/issues/2438)) ([66a660c](https://github.com/JSONbored/metagraphed/commit/66a660c25601f8594310b3af9d2b8907ddde4b5a))
+* **mcp:** add get_chain_fees tool (REST parity) ([#2428](https://github.com/JSONbored/metagraphed/issues/2428)) ([3c54399](https://github.com/JSONbored/metagraphed/commit/3c543994d87fb808618eea293f3d7d062f71d2e4)), closes [#2423](https://github.com/JSONbored/metagraphed/issues/2423)
+* **mcp:** add get_economics_trends tool (REST parity) ([#2427](https://github.com/JSONbored/metagraphed/issues/2427)) ([00651a8](https://github.com/JSONbored/metagraphed/commit/00651a836b0a597af060fd668a32e968914ef480)), closes [#2425](https://github.com/JSONbored/metagraphed/issues/2425)
+* **mcp:** add get_health_trends tool (REST parity for /api/v1/health/trends) ([#2436](https://github.com/JSONbored/metagraphed/issues/2436)) ([901872a](https://github.com/JSONbored/metagraphed/commit/901872a5e6897e20ccdadb9fc58cddd0f5dc5df1))
+* **mcp:** add get_network_activity tool (REST parity) ([#2453](https://github.com/JSONbored/metagraphed/issues/2453)) ([53122ba](https://github.com/JSONbored/metagraphed/commit/53122baa47d632144646f01c8ef73745c2aea610))
+* **mcp:** add get_subnet_gaps tool (REST parity for GET /api/v1/subnets/{netuid}/gaps) ([#2443](https://github.com/JSONbored/metagraphed/issues/2443)) ([ff371e1](https://github.com/JSONbored/metagraphed/commit/ff371e146c2635363bdc0f6fac4b55611253a0b2))
+* **mcp:** add get_subnet_health_incidents with shared REST loader ([#2434](https://github.com/JSONbored/metagraphed/issues/2434)) ([8a11457](https://github.com/JSONbored/metagraphed/commit/8a11457e2d59fba9be336e22edd480bd161f35ee))
+* **mcp:** add list_block_extrinsics and get_block_events tools (REST parity) ([#2454](https://github.com/JSONbored/metagraphed/issues/2454)) ([3488687](https://github.com/JSONbored/metagraphed/commit/3488687f0da348d0c535f24f443bcb8d7a414c3a))
+* **mcp:** add list_chain_events mirroring REST /chain-events ([#2488](https://github.com/JSONbored/metagraphed/issues/2488)) ([782c97b](https://github.com/JSONbored/metagraphed/commit/782c97b406ca07587576e1495012fa706ae57c5f))
+* **registry:** add SN47 EvolAI proxy API subnet-api surface ([#2459](https://github.com/JSONbored/metagraphed/issues/2459)) ([b5bf4f0](https://github.com/JSONbored/metagraphed/commit/b5bf4f07567978fe3426c55a6c0d4a9009de6499))
+
+
+### Bug Fixes
+
+* **account-events:** coerce string-typed netuid and event_count cells to Numbers in formatAccountDay ([#2489](https://github.com/JSONbored/metagraphed/issues/2489)) ([0cef8d2](https://github.com/JSONbored/metagraphed/commit/0cef8d2afe927c6813d6c4dafe81db0832fd84af))
+* **account-events:** coerce string-typed netuid and uid cells to Numbers in formatAccountEvent ([#2481](https://github.com/JSONbored/metagraphed/issues/2481)) ([230771a](https://github.com/JSONbored/metagraphed/commit/230771ab564ec134080e9563a47367943b2b77e1))
+* **account-events:** coerce string-typed registration cells in formatRegistration ([#2487](https://github.com/JSONbored/metagraphed/issues/2487)) ([c804b61](https://github.com/JSONbored/metagraphed/commit/c804b61da001b262a45884be96fc69f1ad2e3b91))
+* **api:** clamp reliability score so sub-perfect uptime never reports a perfect 100 ([#2483](https://github.com/JSONbored/metagraphed/issues/2483)) ([ca66d83](https://github.com/JSONbored/metagraphed/commit/ca66d8362710af8f2d718f5f3e9abdd012019a58))
+* **api:** restore most-reliable board in MCP registry leaderboards ([#2458](https://github.com/JSONbored/metagraphed/issues/2458)) ([095b4e9](https://github.com/JSONbored/metagraphed/commit/095b4e9c4e573a4029ca26202b7ae196f3b80763))
+* **api:** tag plural inflections (agents/chatbots/threats/prompts) in domain-tag rules ([#2441](https://github.com/JSONbored/metagraphed/issues/2441)) ([9f4f274](https://github.com/JSONbored/metagraphed/commit/9f4f2746b1811fc0d189938b03f1fd41b0948915))
+* **api:** tie-break account registrations by netuid for deterministic ordering ([#2477](https://github.com/JSONbored/metagraphed/issues/2477)) ([aefc2ce](https://github.com/JSONbored/metagraphed/commit/aefc2ce033d9d5c0f03767cd64fb2e22e68e4d8d))
+* **api:** tie-break account-summary leaderboard aggregates ([#2437](https://github.com/JSONbored/metagraphed/issues/2437)) ([c41821f](https://github.com/JSONbored/metagraphed/commit/c41821f6c36ece5e389de960cb3a74a7446b713f))
+* **api:** tie-break chain-calls leaderboard for deterministic LIMIT output ([#2463](https://github.com/JSONbored/metagraphed/issues/2463)) ([86ae479](https://github.com/JSONbored/metagraphed/commit/86ae4797231e51f70da5515d7bc357e2f0300b6c))
+* **api:** tie-break chain-fees top payers for deterministic LIMIT output ([#2478](https://github.com/JSONbored/metagraphed/issues/2478)) ([5de418f](https://github.com/JSONbored/metagraphed/commit/5de418fd5ab9f4256a6b374c6a1fa5143a1d97c9))
+* **api:** tie-break rpc-usage leaderboards for deterministic LIMIT ([#2469](https://github.com/JSONbored/metagraphed/issues/2469)) ([9c0f4d3](https://github.com/JSONbored/metagraphed/commit/9c0f4d321e418030c5b33a8db6341f41ca02fe60))
+* **api:** trim whitespace in compare dimensions parsing ([#2461](https://github.com/JSONbored/metagraphed/issues/2461)) ([557df81](https://github.com/JSONbored/metagraphed/commit/557df817de0074859693c0480f6807956bf96bcd))
+* **artifact-budgets:** match the size-budget glob as a single path segment ([#2450](https://github.com/JSONbored/metagraphed/issues/2450)) ([6a7b432](https://github.com/JSONbored/metagraphed/commit/6a7b432e9005cfbbd344b4f3bdee26d52cdfe0b7))
+* **blocks:** coerce a string-typed block_number cell to a Number in formatBlock ([#2435](https://github.com/JSONbored/metagraphed/issues/2435)) ([3eb6c8d](https://github.com/JSONbored/metagraphed/commit/3eb6c8d960d990a9467119ed92729afa6a298795))
+* **cursor:** accept D1 numeric-string parts in encodeCursor ([#2474](https://github.com/JSONbored/metagraphed/issues/2474)) ([82e06ce](https://github.com/JSONbored/metagraphed/commit/82e06ce078db98c2dfbc1a2a5857fca8fbf44297))
+* **data-api:** clamp fractional sub-1 chain-events limit to a minimum of 1 ([#2444](https://github.com/JSONbored/metagraphed/issues/2444)) ([562731c](https://github.com/JSONbored/metagraphed/commit/562731ce0c4dd96ff8a77b3fc6f5e76db2e5eb20))
+* **extrinsics:** coerce string-typed block_number and extrinsic_index cells to Numbers in formatExtrinsic ([#2439](https://github.com/JSONbored/metagraphed/issues/2439)) ([9c1117a](https://github.com/JSONbored/metagraphed/commit/9c1117ad2191cf1f073cc828daa968bdeb351fbb))
+* **feeds:** key incident feed items on started_at for ?until= windows ([#2476](https://github.com/JSONbored/metagraphed/issues/2476)) ([81615e5](https://github.com/JSONbored/metagraphed/commit/81615e534c54f6e455c837e1768277ff255f4131))
+* **feeds:** make a bare-date ?until= inclusive of the whole UTC day ([#2442](https://github.com/JSONbored/metagraphed/issues/2442)) ([d61f142](https://github.com/JSONbored/metagraphed/commit/d61f1425f790d13b0604c43174f9821470562f4c))
+* **formatting:** keep deriveDescriptionFromNotes surrogate-safe at the truncation boundary ([#2446](https://github.com/JSONbored/metagraphed/issues/2446)) ([df7782e](https://github.com/JSONbored/metagraphed/commit/df7782e923c1633b4ed1735779ea89c70dbb0b44))
+* **graphql:** backfill single-subnet computed registry metrics ([#2479](https://github.com/JSONbored/metagraphed/issues/2479)) ([82c6497](https://github.com/JSONbored/metagraphed/commit/82c6497a50488dca0f73d060b015e52f81a1c2b4))
+* **graphql:** exempt schema-only introspection meta-fields from depth/complexity limits ([#2440](https://github.com/JSONbored/metagraphed/issues/2440)) ([9aea5f4](https://github.com/JSONbored/metagraphed/commit/9aea5f4ec390df2390b17919ff8bc9c3d0e75471))
+* **health-serving:** break leaderboard ties by netuid for deterministic order ([#2452](https://github.com/JSONbored/metagraphed/issues/2452)) ([e57cfcb](https://github.com/JSONbored/metagraphed/commit/e57cfcbc4d68098d266580f999a773e960bfbd0b))
+* **health:** normalize live surface status in subnet and D1 overlays ([#2472](https://github.com/JSONbored/metagraphed/issues/2472)) ([11d6168](https://github.com/JSONbored/metagraphed/commit/11d61680550fae5a2dbf55f24d99da1628c96e00))
+* **mcp:** add call_module filter to get_chain_calls ([#2468](https://github.com/JSONbored/metagraphed/issues/2468)) ([80130fb](https://github.com/JSONbored/metagraphed/commit/80130fb7562953df0b262a4a20d2310b55da33cc))
+* **mcp:** add sort parameter to get_chain_signers ([#2475](https://github.com/JSONbored/metagraphed/issues/2475)) ([4870230](https://github.com/JSONbored/metagraphed/commit/48702303990c68209eb231892b07ee43c67b7d53))
+* **mcp:** tie-break and keyset-cursor get_account_history for deterministic paging ([#2470](https://github.com/JSONbored/metagraphed/issues/2470)) ([59fb128](https://github.com/JSONbored/metagraphed/commit/59fb128571247e2479df0e3216e38f92162c1d15))
+* **python:** populate Provider.slug from the API's id key ([#2460](https://github.com/JSONbored/metagraphed/issues/2460)) ([8ea57d6](https://github.com/JSONbored/metagraphed/commit/8ea57d6a9504ba4a2de9483715489825d55d498c))
+* **python:** serialize boolean query params as lowercase true/false ([#2457](https://github.com/JSONbored/metagraphed/issues/2457)) ([513cb59](https://github.com/JSONbored/metagraphed/commit/513cb593a73a0a2af114734b667bf3287c6d84ca))
+* **python:** terminate pagination cleanly on a null meta envelope ([#2473](https://github.com/JSONbored/metagraphed/issues/2473)) ([012884a](https://github.com/JSONbored/metagraphed/commit/012884aae906a0ec4a31411994cc46f19693af57))
+* **schema:** accept not-captured schema index entries ([#2480](https://github.com/JSONbored/metagraphed/issues/2480)) ([4794563](https://github.com/JSONbored/metagraphed/commit/4794563d93f6de96e57fd4ff45ee3de5391c1d85))
+* **webhooks:** reject IPv4 multicast/reserved (224.0.0.0/3) in the SSRF address guard ([#2449](https://github.com/JSONbored/metagraphed/issues/2449)) ([1ebd17e](https://github.com/JSONbored/metagraphed/commit/1ebd17e6b5864703adda07f8da9863a70f3a5ee2))
+* **webhooks:** reject IPv6 multicast (ff00::/8) in the SSRF address guard ([#2447](https://github.com/JSONbored/metagraphed/issues/2447)) ([2d71344](https://github.com/JSONbored/metagraphed/commit/2d7134432da86310979f9c44aace9f4f75cf697b))
+
+
+### Documentation
+
+* **contributing:** clarify surface enrichment guidance ([#2482](https://github.com/JSONbored/metagraphed/issues/2482)) ([0cc0a06](https://github.com/JSONbored/metagraphed/commit/0cc0a06369069edd76e36a329722965c6f3c11d4))
+
 ## [0.32.0](https://github.com/JSONbored/metagraphed/compare/platform-v0.31.0...platform-v0.32.0) (2026-06-30)
 
 
